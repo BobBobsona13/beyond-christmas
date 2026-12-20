@@ -1,0 +1,97 @@
+<!-- INCLUDE overall_header.html -->
+{% import 'christmas_lang.html' as bc %}
+
+<div class="bc-intro">
+	<img src="{{ T_THEME_PATH }}/images/holly.svg?v=11b2" alt="" />
+	<h2>{L_FORUMS}</h2>
+	<div class="bc-intro-actions">
+		<!-- IF S_DISPLAY_SEARCH --><a class="button" href="<!-- IF S_USER_LOGGED_IN -->{U_SEARCH_NEW}<!-- ELSE -->{U_SEARCH_ACTIVE_TOPICS}<!-- ENDIF -->"><i class="icon fa-bolt fa-fw" aria-hidden="true"></i><span><!-- IF S_USER_LOGGED_IN -->{L_SEARCH_NEW}<!-- ELSE -->{L_SEARCH_ACTIVE_TOPICS}<!-- ENDIF --></span></a><!-- ENDIF -->
+		<!-- EVENT index_body_markforums_before -->
+		<!-- IF U_MARK_FORUMS --><a href="{U_MARK_FORUMS}" class="button mark-read" accesskey="m" data-ajax="mark_forums_read"><i class="icon fa-check fa-fw" aria-hidden="true"></i><span>{L_MARK_FORUMS_READ}</span></a><!-- ENDIF -->
+		<!-- EVENT index_body_markforums_after -->
+	</div>
+</div>
+
+<div class="bc-cols">
+<div class="bc-main">
+
+<!-- INCLUDE forumlist_body.html -->
+
+<!-- EVENT index_body_forumlist_body_after -->
+
+</div>
+<aside class="bc-side">
+
+<!-- IF not S_USER_LOGGED_IN and not S_IS_BOT -->
+	<form method="post" action="{S_LOGIN_ACTION}" class="stat-block bc-login">
+		<h3><a href="{U_LOGIN_LOGOUT}">{L_LOGIN_LOGOUT}</a></h3>
+		<fieldset class="quick-login">
+			<label for="username"><span>{L_USERNAME}</span> <input type="text" name="username" id="username" size="10" class="inputbox" autocomplete="username" /></label>
+			<label for="password"><span>{L_PASSWORD}</span> <input type="password" name="password" id="password" size="10" class="inputbox" autocomplete="current-password" /></label>
+			<!-- IF S_AUTOLOGIN_ENABLED -->
+				<label for="autologin" class="bc-check"><input type="checkbox" name="autologin" id="autologin" /> <span>{L_LOG_ME_IN}</span></label>
+			<!-- ENDIF -->
+			<input type="submit" name="login" value="{L_LOGIN}" class="button1" />
+			{S_LOGIN_REDIRECT}
+			{S_FORM_TOKEN_LOGIN}
+		</fieldset>
+		<p>
+			<!-- IF S_REGISTER_ENABLED --><a href="{U_REGISTER}">{L_REGISTER}</a><!-- ENDIF -->
+			<!-- IF U_SEND_PASSWORD --><a href="{U_SEND_PASSWORD}">{L_FORGOT_PASS}</a><!-- ENDIF -->
+		</p>
+	</form>
+<!-- ENDIF -->
+
+<!-- EVENT index_body_stat_blocks_before -->
+
+<!-- IF S_DISPLAY_ONLINE_LIST -->
+	<div class="stat-block online-list">
+		<!-- IF U_VIEWONLINE --><h3><a href="{U_VIEWONLINE}">{L_WHO_IS_ONLINE}</a></h3><!-- ELSE --><h3>{L_WHO_IS_ONLINE}</h3><!-- ENDIF -->
+		<div class="bc-online">
+			<!-- EVENT index_body_block_online_prepend -->
+			<p>{TOTAL_USERS_ONLINE}</p>
+			<!-- IF U_VIEWONLINE -->
+				<p class="bc-names">{LOGGED_IN_USER_LIST}</p>
+				<!-- IF LEGEND --><p class="bc-legend">{L_LEGEND}{L_COLON} {LEGEND}</p><!-- ENDIF -->
+			<!-- ENDIF -->
+			<p class="bc-quiet">{RECORD_USERS}</p>
+			<!-- EVENT index_body_block_online_append -->
+		</div>
+	</div>
+<!-- ENDIF -->
+
+<!-- EVENT index_body_birthday_block_before -->
+
+<!-- IF S_DISPLAY_BIRTHDAY_LIST -->
+	<div class="stat-block birthday-list">
+		<h3>{L_BIRTHDAYS}</h3>
+		<p>
+			<!-- EVENT index_body_block_birthday_prepend -->
+			<!-- IF .birthdays -->{L_CONGRATULATIONS}{L_COLON} <strong><!-- BEGIN birthdays -->{birthdays.USERNAME}<!-- IF birthdays.AGE !== '' --> ({birthdays.AGE})<!-- ENDIF --><!-- IF not birthdays.S_LAST_ROW -->, <!-- ENDIF --><!-- END birthdays --></strong><!-- ELSE -->{L_NO_BIRTHDAYS}<!-- ENDIF -->
+			<!-- EVENT index_body_block_birthday_append -->
+		</p>
+	</div>
+<!-- ENDIF -->
+
+<!-- IF NEWEST_USER -->
+	<div class="stat-block statistics">
+		<h3>{L_STATISTICS}</h3>
+		<ul class="bc-stats">
+			<!-- EVENT index_body_block_stats_prepend -->
+			<li>{TOTAL_POSTS}</li>
+			<li>{TOTAL_TOPICS}</li>
+			<li>{TOTAL_USERS}</li>
+			<li>{NEWEST_USER}</li>
+			<!-- EVENT index_body_block_stats_append -->
+		</ul>
+	</div>
+<!-- ENDIF -->
+
+<!-- EVENT index_body_stat_blocks_after -->
+
+</aside>
+</div>
+
+<p class="bc-times"><!-- IF S_USER_LOGGED_IN -->{LAST_VISIT_DATE}<br /><!-- ENDIF -->{CURRENT_TIME}</p>
+
+<!-- INCLUDE overall_footer.html -->

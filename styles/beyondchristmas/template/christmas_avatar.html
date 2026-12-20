@@ -1,0 +1,15 @@
+{#
+	A member's avatar, or a coloured tile with their first letter.
+	bc_name   username as phpBB prints it (already HTML-escaped)
+	bc_html   optional: the avatar as phpBB's own <img> markup
+	phpBB hands usernames over escaped ("&amp;Bob"), so entities are decoded before
+	taking the first letter, and the letter is escaped again on output.
+#}
+{% if bc_html|default('') %}<span class="bc-ava">{{ bc_html }}</span>{% else %}
+{% set bc_plain = bc_name|default('')|striptags|replace({'&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#039;': "'", '&#39;': "'"})|trim %}
+{% if bc_plain == '' %}{% set bc_plain = '?' %}{% endif %}
+{% set bc_chars = 'abcdefghijklmnopqrstuvwxyz0123456789' %}
+{% set bc_a = bc_plain|slice(0, 1)|lower %}
+{% set bc_b = bc_plain|slice(1, 1)|lower %}
+{% set bc_n = bc_chars|split(bc_a)|first|length + (bc_b != '' ? bc_chars|split(bc_b)|first|length * 3 : 0) + bc_plain|length %}
+<span class="bc-ava bc-c{{ bc_n % 10 }}" aria-hidden="true"><span>{{ bc_plain|slice(0, 1)|upper|e }}</span></span>{% endif %}

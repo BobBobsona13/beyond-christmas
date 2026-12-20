@@ -1,0 +1,41 @@
+{% import 'christmas_lang.html' as bc %}
+<div class="bc-foot">
+	<section>
+		<h2>{SITENAME}</h2>
+		<!-- IF SITE_DESCRIPTION --><p>{SITE_DESCRIPTION}</p><!-- ENDIF -->
+		<ul>
+			<!-- EVENT overall_footer_timezone_before -->
+			<li class="bc-quiet">{S_TIMEZONE}</li>
+			<!-- EVENT overall_footer_timezone_after -->
+		</ul>
+	</section>
+	<section>
+		<h2>{L_FORUM}</h2>
+		<ul id="nav-footer">
+			<!-- IF U_SITE_HOME --><li><a href="{U_SITE_HOME}" data-navbar-reference="home"><span>{L_SITE_HOME}</span></a></li><!-- ENDIF -->
+			<li>
+				<!-- EVENT overall_footer_breadcrumb_prepend -->
+				<a href="{U_INDEX}" data-navbar-reference="index"><span>{L_INDEX}</span></a>
+				<!-- EVENT overall_footer_breadcrumb_append -->
+			</li>
+			{% if U_WATCH_FORUM_LINK && !S_IS_BOT %}
+			<li><a href="{{ U_WATCH_FORUM_LINK }}" title="{{ S_WATCH_FORUM_TITLE }}" data-ajax="toggle_link" data-toggle-class="icon {{ !S_WATCHING_FORUM ? 'fa-check-square-o' : 'fa-square-o' }} fa-fw" data-toggle-text="{{ S_WATCH_FORUM_TOGGLE }}" data-toggle-url="{{ U_WATCH_FORUM_TOGGLE }}"><i class="icon {{ S_WATCHING_FORUM ? 'fa-check-square-o' : 'fa-square-o' }} fa-fw" aria-hidden="true"></i><span>{{ S_WATCH_FORUM_TITLE }}</span></a></li>
+			{% endif %}
+			<!-- IF not S_IS_BOT and S_DISPLAY_MEMBERLIST --><li><a href="{U_MEMBERLIST}" title="{L_MEMBERLIST_EXPLAIN}"><span>{L_MEMBERLIST}</span></a></li><!-- ENDIF -->
+			<!-- EVENT overall_footer_teamlink_before -->
+			<!-- IF U_TEAM --><li><a href="{U_TEAM}"><span>{L_THE_TEAM}</span></a></li><!-- ENDIF -->
+			<!-- EVENT overall_footer_teamlink_after -->
+		</ul>
+	</section>
+	<section>
+		<h2>{{ bc.t('HELP', S_USER_LANG) }}</h2>
+		<ul>
+			<li><a href="{U_FAQ}" rel="help" title="{L_FAQ_EXPLAIN}"><span>{L_FAQ}</span></a></li>
+			<!-- IF U_CONTACT_US --><li><a href="{U_CONTACT_US}"><span>{L_CONTACT_US}</span></a></li><!-- ENDIF -->
+			<li><a href="{{ U_PRIVACY }}"><span>{{ lang('PRIVACY_LINK') }}</span></a></li>
+			<li><a href="{{ U_TERMS_USE }}"><span>{{ lang('TERMS_LINK') }}</span></a></li>
+			<!-- IF not S_IS_BOT --><li><a href="{U_DELETE_COOKIES}" data-ajax="true" data-refresh="true"><span>{L_DELETE_COOKIES}</span></a></li><!-- ENDIF -->
+			<!-- IF U_ACP --><li><a href="{{ U_ACP }}"><span>{{ lang('ACP') }}</span></a></li><!-- ENDIF -->
+		</ul>
+	</section>
+</div>

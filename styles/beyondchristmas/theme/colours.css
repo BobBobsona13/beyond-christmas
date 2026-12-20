@@ -1,0 +1,270 @@
+/*
+	Beyond Christmas: every colour in one place.
+	Change the values in :root to recolour the whole style.
+*/
+
+:root {
+	color-scheme: light;
+
+	/* surfaces: cream paper and warm white cards */
+	--night: #f4eee2;
+	--panel: #fffdf9;
+	--panel-up: #f7f0e1;
+	--well: #fffdf9;
+	--side: #fbf5ea;
+	--line: #ecdfc8;
+	--line-strong: #c4ae8c;
+	--foot: #2f6a4a;
+
+	/* red felt: menu bar, category bars and buttons */
+	--sky: #c4373f;
+	--sky-lit: #a92b33;
+	--berry: #c4373f;
+	--horizon: #bd232d;
+	--horizon-lit: #9d1b24;
+	--lamp: #bd232d;
+
+	/* green felt */
+	--sign: #2f6a4a;
+	--sign-edge: #fff7ea;
+
+	/* text */
+	--text: #3b2a21;
+	--soft: #75624f;
+	--bright: #3b2a21;
+	--on-accent: #fff;
+	--ink: #fff;
+
+	/* states */
+	--bad: #b3261e;
+	--bad-well: #fbe4e1;
+	--good: #1b7443;
+
+	/* group and forum marks */
+	--c: #bd232d;
+}
+
+/* ---------- page ---------- */
+html, body { background-color: var(--night); color: var(--text); }
+h1, h2, h3 { color: var(--bright); }
+h3 { border-bottom-color: var(--line); }
+hr { border-color: var(--line); border-top-color: transparent; }
+::selection { background: var(--horizon); color: var(--ink); }
+
+/* ---------- links ---------- */
+a { color: var(--horizon); }
+a:hover { color: var(--horizon-lit); }
+.forumbg .header a, .forabg .header a, th a { color: var(--bright); }
+.dropdown-extended a.mark_read { background-color: var(--panel-up); }
+.postlink, .postlink:visited { color: var(--horizon); border-bottom-color: currentColor; }
+.postlink:hover { color: var(--horizon-lit); background-color: transparent; }
+.signature a, .signature a:hover { background-color: transparent; }
+.top i { color: var(--soft); }
+.arrow-left:hover, .arrow-right:hover { color: var(--horizon-lit); }
+
+/* ---------- surfaces ---------- */
+.wrap { background-color: transparent; }
+.headerbar { color: var(--text); background: none; }
+.panel, .bg1, .bg2, .stat-block { background-color: var(--panel); color: var(--text); }
+.bg3, .ucprowbg, .fieldsbg { background-color: var(--panel-up); }
+.post:target .content { color: var(--bright); }
+.post h3 a.first-unread, .post:target h3 a { color: var(--bright); }
+table.zebra-list tr:nth-child(odd) td, ul.zebra-list li:nth-child(odd) { background-color: var(--panel); }
+table.zebra-list tr:nth-child(even) td, ul.zebra-list li:nth-child(even) { background-color: var(--well); }
+ul.navlinks { border-top-color: transparent; }
+
+/* ---------- tables ---------- */
+table.table1 thead th { color: var(--soft); }
+table.table1 tbody tr { border-color: var(--line); }
+table.table1 tbody tr:hover, table.table1 tbody tr.hover { background-color: var(--panel-up); color: var(--text); }
+table.table1 td { color: var(--text); }
+table.table1 tbody td { border-top-color: var(--line); }
+table.table1 tbody th { color: var(--bright); background-color: var(--panel-up); border-bottom-color: var(--line); }
+table.info tbody th { color: var(--bright); }
+
+/* ---------- details, icons ---------- */
+dl.details dt { color: var(--soft); }
+dl.details dd { color: var(--text); }
+.sep { color: var(--soft); }
+.icon.icon-blue, a:hover .icon.icon-blue { color: #2b6aa6; }
+.icon.icon-green, a:hover .icon.icon-green { color: var(--good); }
+.icon.icon-red, a:hover .icon.icon-red { color: var(--bad); }
+.icon.icon-orange, a:hover .icon.icon-orange { color: #b4541c; }
+.icon.icon-bluegray, a:hover .icon.icon-bluegray,
+.icon.icon-gray, a:hover .icon.icon-gray,
+.icon.icon-lightgray, a:hover .icon.icon-lightgray { color: var(--soft); }
+.icon.icon-black, a:hover .icon.icon-black { color: var(--text); }
+.alert_close .icon:before { background-color: transparent; }
+
+/* ---------- jump box ---------- */
+.jumpbox .dropdown li { border-top-color: var(--line); }
+.jumpbox-cat-link, .jumpbox-cat-link:hover { background-color: var(--sign); border-top-color: var(--sign); color: var(--on-accent); }
+.jumpbox-forum-link, .jumpbox-sub-link { background-color: var(--panel-up); }
+.jumpbox-forum-link:hover, .jumpbox-sub-link:hover { background-color: var(--sky); }
+
+/* ---------- notices ---------- */
+.copyright { color: var(--soft); }
+.error { color: var(--bad); }
+.reported, li.reported:hover { background-color: var(--bad-well) !important; }
+div.rules { background-color: var(--panel-up); color: var(--text); }
+p.post-notice { background-color: var(--bad-well); color: var(--text); }
+
+/* ---------- forum and topic lists ---------- */
+ul.forums { background-color: transparent; }
+ul.topiclist li { color: var(--text); }
+ul.topiclist dd, .rtl ul.topiclist dd { border-left-color: transparent; border-right-color: transparent; }
+li.row { border-top-color: var(--line); border-bottom-color: transparent; }
+li.row strong { color: var(--bright); }
+li.row:hover { background-color: var(--panel-up); }
+li.row:hover dd, .rtl li.row:hover dd { border-left-color: transparent; border-right-color: transparent; }
+li.header dt, li.header dd { color: var(--soft); }
+
+/* ---------- posts ---------- */
+.postbody, .content { color: var(--text); }
+.content h2, .panel h2 { color: var(--bright); border-bottom-color: var(--line); }
+dl.faq dt { color: var(--bright); }
+.posthilit { background-color: var(--lamp); color: var(--ink); }
+.signature, .notice { border-top-color: var(--line); }
+blockquote { background-color: var(--panel-up); border-color: transparent; }
+blockquote blockquote { background-color: var(--panel); }
+blockquote blockquote blockquote { background-color: var(--panel-up); }
+.codebox { background-color: var(--foot); border-color: transparent; }
+.codebox p { border-bottom-color: var(--line); }
+.codebox code { color: #1f4d39; }
+.attachbox, .pm-message .attachbox { background-color: var(--well); border-color: transparent; }
+.attachbox dd { border-top-color: var(--line); }
+.attachbox p, .attachbox p.stats, dl.file dd, dl.thumbnail dd { color: var(--soft); }
+.attach-image img { border-color: transparent; }
+dl.thumbnail img { border-color: transparent; background-color: transparent; }
+dl.thumbnail dt a:hover { background-color: transparent; }
+dl.thumbnail dt a:hover img { border-color: var(--horizon); }
+
+/* ---------- polls ---------- */
+fieldset.polls dl { border-top-color: var(--line); color: var(--text); }
+fieldset.polls dl.voted { color: var(--bright); }
+fieldset.polls dd div { color: var(--ink); }
+.pollbar1, .pollbar2, .pollbar3, .pollbar4, .pollbar5 { background-color: var(--c); border-color: transparent !important; }
+
+/* ---------- member details beside a post ---------- */
+.postprofile { color: var(--soft); border-color: transparent; }
+.pm .postprofile { border-color: transparent; }
+.postprofile strong { color: var(--soft); }
+dd.profile-warnings { color: var(--bad); }
+
+/* ---------- buttons ---------- */
+.button { background-color: var(--panel-up); border-color: transparent; box-shadow: none; color: var(--text); }
+.button:hover, .button:focus { background-color: var(--sky); border-color: transparent; color: var(--on-accent); }
+.button .icon, .button-secondary { color: inherit; }
+.button-secondary:focus, .button-secondary:hover, .button:focus .icon, .button:hover .icon { color: var(--on-accent); }
+.button-search:hover, .button-search-end:hover { border-color: transparent; }
+.caret { border-color: var(--line); }
+.contact-icons a { border-color: var(--line); }
+.contact-icons a:hover { background-color: var(--sky); }
+
+/* ---------- page numbers ---------- */
+.pagination li a { background: var(--panel-up); border-color: transparent; box-shadow: none; filter: none; color: var(--text); }
+.pagination li.ellipsis span { background: transparent; color: var(--soft); }
+.pagination li.active span { background: var(--horizon); border-color: var(--horizon); color: var(--ink); }
+.pagination li a:hover, .pagination li a:hover .icon, .pagination .dropdown-visible a.dropdown-trigger,
+.nojs .pagination .dropdown-container:hover a.dropdown-trigger { background: var(--sky); border-color: var(--sky); color: var(--on-accent); filter: none; }
+
+/* ---------- search ---------- */
+.search-box .inputbox, .search-box .inputbox:hover, .search-box .inputbox:focus { border-color: transparent; }
+.search-header { box-shadow: none; }
+.search-results li:hover, .search-results li.active { background-color: var(--sky); }
+
+/* ---------- contact icons (one picture, shifted) ---------- */
+.contact-icon { background-image: url("./images/icons_contact.png"); }
+.pm-icon { background-position: 0 0; }
+.email-icon { background-position: -21px 0; }
+.jabber-icon { background-position: -80px 0; }
+.phpbb_icq-icon { background-position: -61px 0; }
+.phpbb_wlm-icon { background-position: -182px 0; }
+.phpbb_aol-icon { background-position: -244px 0; }
+.phpbb_website-icon { background-position: -40px 0; }
+.phpbb_youtube-icon { background-position: -98px 0; }
+.phpbb_facebook-icon { background-position: -119px 0; }
+.phpbb_skype-icon { background-position: -161px 0; }
+.phpbb_twitter-icon { background-position: -202px 0; }
+.phpbb_yahoo-icon { background-position: -224px 0; }
+
+/* ---------- control panels ---------- */
+.panel-container h3, .panel-container hr, .cp-menu hr { border-color: var(--line); }
+.panel-container .panel li.row { border-bottom-color: transparent; border-top-color: var(--line); }
+ul.cplist { border-top-color: var(--line); }
+.panel-container .panel li.header dd, .panel-container .panel li.header dt { color: var(--soft); }
+.panel-container table.table1 thead th { color: var(--soft); border-bottom-color: var(--line); }
+.cp-main .pm-message { border-color: transparent; background-color: var(--panel); }
+.tabs .tab > a { background: transparent; color: var(--text); }
+.tabs .tab > a:hover { background: var(--panel-up); color: var(--bright); }
+.tabs .activetab > a, .tabs .activetab > a:hover { background: var(--panel); border-color: transparent; box-shadow: none; color: var(--horizon); }
+.minitabs .tab > a { background-color: var(--panel-up); }
+.minitabs .activetab > a, .minitabs .activetab > a:hover { background-color: var(--sky); color: var(--on-accent); }
+.responsive-tab .responsive-tab-link:before { border-color: var(--text); }
+.responsive-tab .responsive-tab-link:hover:before { border-color: var(--horizon); }
+.navigation a, .rtl .navigation a { background: transparent; color: var(--text); }
+.navigation a:hover { background: var(--panel-up); color: var(--bright); }
+.navigation .active-subsection a, .navigation .active-subsection a:hover { background: var(--sky); color: var(--on-accent); }
+.panel-container h2 { color: var(--bright); }
+.panel-container .panel { background-color: var(--panel); }
+.cp-main .pm { background-color: var(--panel); }
+.cp-mini { background-color: var(--panel); }
+dl.mini dt { color: var(--soft); }
+.current { color: var(--horizon) !important; }
+.pmlist li.pm_message_reported_colour, .pm_message_reported_colour { border-left-color: var(--bad); border-right-color: var(--bad); }
+.pmlist li.pm_marked_colour, .pm_marked_colour { border-color: #b4541c; }
+.pmlist li.pm_replied_colour, .pm_replied_colour { border-color: var(--soft); }
+.pmlist li.pm_friend_colour, .pm_friend_colour { border-color: var(--good); }
+.pmlist li.pm_foe_colour, .pm_foe_colour { border-color: var(--bad); }
+.gallery label { background: var(--well); border-color: transparent; }
+.gallery label:hover { background-color: var(--panel-up); }
+
+/* ---------- forms ---------- */
+select { border-color: var(--line); background-color: var(--well); color: var(--text); }
+label, dd label { color: var(--text); }
+option.disabled-option { color: graytext; }
+fieldset.fields1 { background-color: transparent; }
+fieldset dl:hover dt label { color: var(--bright); }
+fieldset.fields2 dl:hover dt label { color: inherit; }
+.inputbox, fieldset.quick-login input.inputbox { background-color: var(--well); border-color: #6b6f80; color: var(--bright); }
+.inputbox::placeholder { color: var(--soft); opacity: 1; }
+.inputbox:hover, .inputbox:focus { border-color: var(--horizon); }
+.message-box textarea { color: var(--text); }
+.message-box textarea.drag-n-drop { outline-color: rgba(169, 170, 184, .5); }
+.message-box textarea.drag-n-drop-highlight { outline-color: var(--horizon); }
+a.button1, input.button1 { background-color: var(--horizon); border-color: transparent; color: var(--ink); }
+a.button2, input.button2, input.button3 { background-color: var(--panel-up); background-image: none; border-color: transparent; color: var(--text); }
+a.button1:hover, input.button1:hover { background-color: var(--horizon-lit); border-color: transparent; color: var(--ink); }
+a.button2:hover, input.button2:hover, input.button3:hover { background-color: var(--sky); border-color: transparent; color: var(--on-accent); }
+input.button1:focus { border-color: transparent; color: var(--ink); }
+input.button2:focus, input.button3:focus { border-color: transparent; color: var(--on-accent); }
+input.disabled { color: var(--soft); }
+
+/* ---------- pop-ups and menus ---------- */
+.phpbb_alert { background-color: var(--panel-up); border-color: transparent; color: var(--text); }
+.darken { background-color: #3b2a21; }
+.loading_indicator { background-color: #3b2a21; background-image: url("./images/loading.gif"); }
+.dropdown .dropdown-contents { background: var(--panel-up); border-color: transparent; box-shadow: 0 10px 24px rgba(10, 11, 18, .45); }
+.dropdown-up .dropdown-contents { box-shadow: 0 -6px 24px rgba(10, 11, 18, .45); }
+.dropdown .pointer, .dropdown .pointer-inner, .dropdown-extended .pointer-inner, .jumpbox .dropdown .pointer-inner { border-color: transparent; }
+.dropdown li, .dropdown li li, .dropdown li.separator { border-color: var(--line); }
+.dropdown-extended ul li { border-top-color: var(--line); }
+.dropdown-extended ul li:hover { background-color: var(--sky); color: var(--on-accent); }
+.dropdown-extended .header, .dropdown-extended .footer { border-color: var(--line); color: var(--text); }
+.dropdown-extended .header { background-color: transparent; }
+.dropdown-extended .footer { border-top-style: solid; border-top-width: 1px; }
+.notification_list p.notification-time { color: var(--soft); }
+li.notification-reported strong, li.notification-disapproved strong { color: var(--bad); }
+.badge { background-color: var(--horizon); color: var(--ink); }
+
+/* letter avatars: wrapping-paper colours, given out by name */
+.bc-ava.bc-c0 { --c: #ff9a8f; }
+.bc-ava.bc-c1 { --c: #ffc46b; }
+.bc-ava.bc-c2 { --c: #93c9ff; }
+.bc-ava.bc-c3 { --c: #7fdcaa; }
+.bc-ava.bc-c4 { --c: #d7b4f5; }
+.bc-ava.bc-c5 { --c: #8fd8d2; }
+.bc-ava.bc-c6 { --c: #f4f0e6; }
+.bc-ava.bc-c7 { --c: #c3dd85; }
+.bc-ava.bc-c8 { --c: #ffb0c8; }
+.bc-ava.bc-c9 { --c: #e8c99a; }

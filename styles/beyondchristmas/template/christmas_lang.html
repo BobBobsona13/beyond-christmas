@@ -1,0 +1,61 @@
+{#
+	Beyond Christmas's own interface labels. phpBB's language packs don't have these, so they live here.
+	Use: {% import 'christmas_lang.html' as bc %} then {{ bc.t('KEY', S_USER_LANG) }}
+	Add a language: copy the 'en' block, rename it to the language's first two
+	letters (as in S_USER_LANG) and translate. Missing keys fall back to English.
+#}
+{% macro t(key, lang) -%}
+{%- set strings = {
+	'en': {
+		'SNOW': 'Snow', 'UNTIL': 'Until Christmas', 'MERRY': 'Merry Christmas!', 'NEW_YEAR': 'Happy New Year!', 'DAYS': 'days', 'HOURS': 'hours', 'MINUTES': 'min', 'SECONDS': 'sec',
+		'MAIN_NAV': 'Main menu', 'MORE': 'More', 'UNANSWERED': 'Unanswered', 'HIDE': 'Hide', 'SHOW': 'Show',
+		'ANNOUNCEMENT': 'Announcement', 'HELP': 'Help',
+		'WELCOME': 'Welcome back,', 'GUEST': 'Anyone can read along. Members can post.', 'HAND1': 'Pull up a chair by the fire', 'HAND2': 'Warm wishes from all of us', 'HAND3': 'Have a merry and bright one', 'EXPLORE': 'Explore the forums', 'MEMBERS': 'members', 'ONLINE': 'online',
+	},
+	'de': {
+		'SNOW': 'Schnee', 'UNTIL': 'Bis Weihnachten', 'MERRY': 'Frohe Weihnachten!', 'NEW_YEAR': 'Frohes neues Jahr!', 'DAYS': 'Tage', 'HOURS': 'Std.', 'MINUTES': 'Min.', 'SECONDS': 'Sek.',
+		'MAIN_NAV': 'Hauptmenü', 'MORE': 'Mehr', 'UNANSWERED': 'Unbeantwortet', 'HIDE': 'Ausblenden', 'SHOW': 'Einblenden',
+		'ANNOUNCEMENT': 'Bekanntmachung', 'HELP': 'Hilfe',
+		'WELCOME': 'Willkommen zurück,', 'GUEST': 'Alle dürfen mitlesen. Mitglieder schreiben mit.', 'HAND1': 'Setz dich zu uns ans Feuer', 'HAND2': 'Herzliche Grüße von uns allen', 'HAND3': 'Frohe und helle Tage', 'EXPLORE': 'Zu den Foren', 'MEMBERS': 'Mitglieder', 'ONLINE': 'online',
+	},
+	'fr': {
+		'SNOW': 'Neige', 'UNTIL': 'Avant Noël', 'MERRY': 'Joyeux Noël !', 'NEW_YEAR': 'Bonne année !', 'DAYS': 'jours', 'HOURS': 'heures', 'MINUTES': 'min', 'SECONDS': 's',
+		'MAIN_NAV': 'Menu principal', 'MORE': 'Plus', 'UNANSWERED': 'Sans réponse', 'HIDE': 'Masquer', 'SHOW': 'Afficher',
+		'ANNOUNCEMENT': 'Annonce', 'HELP': 'Aide',
+		'WELCOME': 'Bon retour,', 'GUEST': 'Tout le monde peut lire. Les membres peuvent écrire.', 'HAND1': 'Venez vous asseoir près du feu', 'HAND2': 'Nos vœux les plus chaleureux', 'HAND3': 'De joyeuses fêtes à vous', 'EXPLORE': 'Voir les forums', 'MEMBERS': 'membres', 'ONLINE': 'en ligne',
+	},
+	'es': {
+		'SNOW': 'Nieve', 'UNTIL': 'Para Navidad', 'MERRY': '¡Feliz Navidad!', 'NEW_YEAR': '¡Feliz Año Nuevo!', 'DAYS': 'días', 'HOURS': 'horas', 'MINUTES': 'min', 'SECONDS': 's',
+		'MAIN_NAV': 'Menú principal', 'MORE': 'Más', 'UNANSWERED': 'Sin respuesta', 'HIDE': 'Ocultar', 'SHOW': 'Mostrar',
+		'ANNOUNCEMENT': 'Anuncio', 'HELP': 'Ayuda',
+		'WELCOME': 'Hola de nuevo,', 'GUEST': 'Cualquiera puede leer. Los miembros pueden escribir.', 'HAND1': 'Siéntate junto al fuego', 'HAND2': 'Un cálido saludo de parte de todos', 'HAND3': 'Que pases unas felices fiestas', 'EXPLORE': 'Ver los foros', 'MEMBERS': 'miembros', 'ONLINE': 'en línea',
+	},
+	'it': {
+		'SNOW': 'Neve', 'UNTIL': 'Al Natale', 'MERRY': 'Buon Natale!', 'NEW_YEAR': 'Felice anno nuovo!', 'DAYS': 'giorni', 'HOURS': 'ore', 'MINUTES': 'min', 'SECONDS': 'sec',
+		'MAIN_NAV': 'Menu principale', 'MORE': 'Altro', 'UNANSWERED': 'Senza risposta', 'HIDE': 'Nascondi', 'SHOW': 'Mostra',
+		'ANNOUNCEMENT': 'Annuncio', 'HELP': 'Aiuto',
+		'WELCOME': 'Bentornato,', 'GUEST': 'Tutti possono leggere. Gli iscritti possono scrivere.', 'HAND1': 'Accomodati vicino al camino', 'HAND2': 'Un caro augurio da tutti noi', 'HAND3': 'Buone e serene feste', 'EXPLORE': 'Vai ai forum', 'MEMBERS': 'iscritti', 'ONLINE': 'online',
+	},
+	'nl': {
+		'SNOW': 'Sneeuw', 'UNTIL': 'Tot Kerstmis', 'MERRY': 'Vrolijk kerstfeest!', 'NEW_YEAR': 'Gelukkig nieuwjaar!', 'DAYS': 'dagen', 'HOURS': 'uur', 'MINUTES': 'min', 'SECONDS': 'sec',
+		'MAIN_NAV': 'Hoofdmenu', 'MORE': 'Meer', 'UNANSWERED': 'Onbeantwoord', 'HIDE': 'Verbergen', 'SHOW': 'Tonen',
+		'ANNOUNCEMENT': 'Mededeling', 'HELP': 'Help',
+		'WELCOME': 'Welkom terug,', 'GUEST': 'Iedereen kan meelezen. Leden kunnen reageren.', 'HAND1': 'Schuif aan bij het haardvuur', 'HAND2': 'Warme groeten van ons allemaal', 'HAND3': 'Vrolijke en lichte dagen', 'EXPLORE': 'Naar de forums', 'MEMBERS': 'leden', 'ONLINE': 'online',
+	},
+	'pt': {
+		'SNOW': 'Neve', 'UNTIL': 'Para o Natal', 'MERRY': 'Feliz Natal!', 'NEW_YEAR': 'Feliz Ano Novo!', 'DAYS': 'dias', 'HOURS': 'horas', 'MINUTES': 'min', 'SECONDS': 's',
+		'MAIN_NAV': 'Menu principal', 'MORE': 'Mais', 'UNANSWERED': 'Sem resposta', 'HIDE': 'Ocultar', 'SHOW': 'Mostrar',
+		'ANNOUNCEMENT': 'Anúncio', 'HELP': 'Ajuda',
+		'WELCOME': 'Olá de novo,', 'GUEST': 'Todos podem ler. Os membros podem publicar.', 'HAND1': 'Puxe uma cadeira junto à lareira', 'HAND2': 'Votos calorosos de todos nós', 'HAND3': 'Boas festas, cheias de luz', 'EXPLORE': 'Ver os fóruns', 'MEMBERS': 'membros', 'ONLINE': 'online',
+	},
+	'pl': {
+		'SNOW': 'Śnieg', 'UNTIL': 'Do Świąt', 'MERRY': 'Wesołych Świąt!', 'NEW_YEAR': 'Szczęśliwego Nowego Roku!', 'DAYS': 'dni', 'HOURS': 'godz.', 'MINUTES': 'min', 'SECONDS': 's',
+		'MAIN_NAV': 'Menu główne', 'MORE': 'Więcej', 'UNANSWERED': 'Bez odpowiedzi', 'HIDE': 'Ukryj', 'SHOW': 'Pokaż',
+		'ANNOUNCEMENT': 'Ogłoszenie', 'HELP': 'Pomoc',
+		'WELCOME': 'Witaj ponownie,', 'GUEST': 'Czytać może każdy. Pisać mogą członkowie.', 'HAND1': 'Usiądź z nami przy kominku', 'HAND2': 'Ciepłe życzenia od nas wszystkich', 'HAND3': 'Radosnych i jasnych świąt', 'EXPLORE': 'Przejdź do forów', 'MEMBERS': 'członków', 'ONLINE': 'online',
+	},
+} -%}
+{%- set code = lang|default('en')|lower|slice(0, 2) -%}
+{%- set table = strings[code] is defined ? strings[code] : strings['en'] -%}
+{{- table[key] is defined ? table[key] : strings['en'][key] -}}
+{%- endmacro %}

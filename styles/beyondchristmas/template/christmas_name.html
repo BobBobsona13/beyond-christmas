@@ -1,0 +1,4 @@
+{# A class for names whose longest word would not fit across the author card. bc_name: the plain name #}
+{% set bc_longest = 0 %}
+{% for bc_word in bc_name|split(' ') %}{% set bc_longest = max(bc_longest, bc_word|length) %}{% endfor %}
+{{- bc_longest > 18 ? ' bc-name-long' : (bc_longest > 15 ? ' bc-name-mid' : '') -}}

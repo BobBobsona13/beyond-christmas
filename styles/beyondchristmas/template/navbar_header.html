@@ -1,0 +1,108 @@
+{% import 'christmas_lang.html' as bc %}
+{% set bc_page = SCRIPT_NAME %}
+<nav class="navbar bc-nav" aria-label="{{ bc.t('MAIN_NAV', S_USER_LANG) }}">
+	<div class="inner">
+
+	<a id="logo" class="logo bc-brand" href="{% if U_SITE_HOME %}{{ U_SITE_HOME }}{% else %}{{ U_INDEX }}{% endif %}" title="{% if U_SITE_HOME %}{{ L_SITE_HOME }}{% else %}{{ L_INDEX }}{% endif %}">
+		<img src="{{ T_THEME_PATH }}/images/hat.svg" alt="" />
+		<span><span class="bc-logo">{SITENAME}</span><!-- IF SITE_DESCRIPTION --><span class="bc-tagline">{SITE_DESCRIPTION}</span><!-- ENDIF --></span>
+	</a>
+
+	<ul id="bc-tabs" class="bc-tabs">
+		<!-- EVENT overall_header_navigation_prepend -->
+		<li{% if bc_page in ['index', 'viewforum', 'viewtopic', 'posting'] %} class="bc-here"{% endif %}><a href="{U_INDEX}"><span>{L_FORUMS}</span></a></li>
+		<!-- IF S_DISPLAY_SEARCH -->
+		<li><a href="<!-- IF S_USER_LOGGED_IN -->{U_SEARCH_NEW}<!-- ELSE -->{U_SEARCH_ACTIVE_TOPICS}<!-- ENDIF -->"><span><!-- IF S_USER_LOGGED_IN -->{L_SEARCH_NEW}<!-- ELSE -->{L_SEARCH_ACTIVE_TOPICS}<!-- ENDIF --></span></a></li>
+		<li><a href="{U_SEARCH_UNANSWERED}"><span>{{ bc.t('UNANSWERED', S_USER_LANG) }}</span></a></li>
+		<!-- ENDIF -->
+		<!-- IF not S_IS_BOT and S_DISPLAY_MEMBERLIST -->
+		<li{% if bc_page == 'memberlist' %} class="bc-here"{% endif %}><a href="{U_MEMBERLIST}" title="{L_MEMBERLIST_EXPLAIN}"><span>{L_MEMBERLIST}</span></a></li>
+		<!-- ENDIF -->
+		<li{% if bc_page == 'app' and PAGE_TITLE == lang('FAQ_EXPLAIN') %} class="bc-here"{% endif %}><a href="{U_FAQ}" rel="help" title="{L_FAQ_EXPLAIN}"><span>{L_FAQ}</span></a></li>
+		<!-- EVENT overall_header_navigation_append -->
+
+		<li id="quick-links" class="bc-more dropdown-container dropdown-{S_CONTENT_FLOW_BEGIN}">
+			<a href="{U_SEARCH}" class="dropdown-trigger" role="button" aria-haspopup="true" aria-expanded="false"><i class="icon fa-bars fa-fw" aria-hidden="true"></i><span>{{ bc.t('MORE', S_USER_LANG) }}</span></a>
+			<div class="dropdown">
+				<div class="pointer"><div class="pointer-inner"></div></div>
+				<ul class="dropdown-contents" id="bc-overflow">
+					<!-- EVENT navbar_header_quick_links_before -->
+					<!-- IF S_DISPLAY_SEARCH -->
+						<!-- IF S_LOAD_UNREADS --><li><a href="{U_SEARCH_UNREAD}"><i class="icon fa-comment fa-fw" aria-hidden="true"></i><span>{L_SEARCH_UNREAD}</span></a></li><!-- ENDIF -->
+						<!-- IF S_REGISTERED_USER --><li><a href="{U_SEARCH_SELF}"><i class="icon fa-user fa-fw" aria-hidden="true"></i><span>{L_SEARCH_SELF}</span></a></li><!-- ENDIF -->
+						<!-- IF S_USER_LOGGED_IN --><li><a href="{U_SEARCH_ACTIVE_TOPICS}"><i class="icon fa-clock-o fa-fw" aria-hidden="true"></i><span>{L_SEARCH_ACTIVE_TOPICS}</span></a></li><!-- ENDIF -->
+						<li><a href="{U_SEARCH}"><i class="icon fa-search fa-fw" aria-hidden="true"></i><span>{L_SEARCH_ADV}</span></a></li>
+					<!-- ENDIF -->
+					<!-- IF not S_IS_BOT and U_TEAM --><li><a href="{U_TEAM}"><i class="icon fa-shield fa-fw" aria-hidden="true"></i><span>{L_THE_TEAM}</span></a></li><!-- ENDIF -->
+					<!-- IF U_MCP --><li><a href="{U_MCP}"><i class="icon fa-gavel fa-fw" aria-hidden="true"></i><span>{L_MCP}</span></a></li><!-- ENDIF -->
+					<!-- IF U_ACP --><li><a href="{U_ACP}"><i class="icon fa-cogs fa-fw" aria-hidden="true"></i><span>{L_ACP}</span></a></li><!-- ENDIF -->
+					<!-- EVENT navbar_header_quick_links_after -->
+				</ul>
+			</div>
+		</li>
+	</ul>
+
+	<ul class="bc-me">
+		<li class="bc-find">
+			<!-- EVENT overall_header_searchbox_before -->
+			<!-- IF S_DISPLAY_SEARCH and not S_IN_SEARCH -->
+			<div id="search-box" class="search-box search-header" role="search">
+				<form action="{U_SEARCH}" method="get" id="search">
+				<fieldset>
+					<input name="keywords" id="keywords" type="search" maxlength="128" title="{L_SEARCH_KEYWORDS}" class="inputbox search tiny" size="20" value="{SEARCH_WORDS}" placeholder="{L_SEARCH_MINI}" />
+					<button class="button button-search" type="submit" title="{L_SEARCH}">
+						<i class="icon fa-search fa-fw" aria-hidden="true"></i><span class="sr-only">{L_SEARCH}</span>
+					</button>
+					{S_SEARCH_HIDDEN_FIELDS}
+				</fieldset>
+				</form>
+			</div>
+			<!-- ENDIF -->
+			<!-- EVENT overall_header_searchbox_after -->
+		</li>
+	<!-- IF S_REGISTERED_USER -->
+		<!-- EVENT navbar_header_user_profile_prepend -->
+		<!-- IF S_DISPLAY_PM -->
+		<li>
+			<a href="{U_PRIVATEMSGS}" title="{L_PRIVATE_MESSAGES}"><i class="icon fa-envelope fa-fw" aria-hidden="true"></i><span class="sr-only">{L_PRIVATE_MESSAGES}</span><strong class="badge<!-- IF not PRIVATE_MESSAGE_COUNT --> hidden<!-- ENDIF -->">{PRIVATE_MESSAGE_COUNT}</strong></a>
+		</li>
+		<!-- ENDIF -->
+		<!-- IF S_NOTIFICATIONS_DISPLAY -->
+		<li class="dropdown-container dropdown-{S_CONTENT_FLOW_END}">
+			<a href="{U_VIEW_ALL_NOTIFICATIONS}" id="notification_list_button" class="dropdown-trigger" title="{L_NOTIFICATIONS}"><i class="icon fa-bell fa-fw" aria-hidden="true"></i><span class="sr-only">{L_NOTIFICATIONS}</span><strong class="badge<!-- IF not NOTIFICATIONS_COUNT --> hidden<!-- ENDIF -->">{NOTIFICATIONS_COUNT}</strong></a>
+			<!-- INCLUDE notification_dropdown.html -->
+		</li>
+		<!-- ENDIF -->
+		<li id="username_logged_in" class="bc-user">
+			<!-- EVENT navbar_header_username_prepend -->
+			<div class="header-profile dropdown-container dropdown-{S_CONTENT_FLOW_END}">
+				<a href="{U_PROFILE}" class="header-avatar dropdown-trigger">{% include 'christmas_avatar.html' with { 'bc_html': CURRENT_USER_AVATAR, 'bc_name': CURRENT_USERNAME_SIMPLE } %}<span class="bc-name">{CURRENT_USERNAME_SIMPLE}</span></a>
+				<div class="dropdown">
+					<div class="pointer"><div class="pointer-inner"></div></div>
+					<ul class="dropdown-contents" role="menu">
+						<!-- IF U_RESTORE_PERMISSIONS --><li><a href="{U_RESTORE_PERMISSIONS}"><i class="icon fa-refresh fa-fw" aria-hidden="true"></i><span>{L_RESTORE_PERMISSIONS}</span></a></li><!-- ENDIF -->
+						<!-- EVENT navbar_header_profile_list_before -->
+						<li><a href="{U_PROFILE}" title="{L_PROFILE}" role="menuitem"><i class="icon fa-sliders fa-fw" aria-hidden="true"></i><span>{L_PROFILE}</span></a></li>
+						<!-- IF U_USER_PROFILE --><li><a href="{U_USER_PROFILE}" title="{L_READ_PROFILE}" role="menuitem"><i class="icon fa-user fa-fw" aria-hidden="true"></i><span>{L_READ_PROFILE}</span></a></li><!-- ENDIF -->
+						<!-- EVENT navbar_header_profile_list_after -->
+						<li class="separator"></li>
+						<li><a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x" role="menuitem"><i class="icon fa-power-off fa-fw" aria-hidden="true"></i><span>{L_LOGIN_LOGOUT}</span></a></li>
+					</ul>
+				</div>
+			</div>
+			<!-- EVENT navbar_header_username_append -->
+		</li>
+		<!-- EVENT navbar_header_user_profile_append -->
+	<!-- ELSE IF not S_IS_BOT -->
+		<li class="bc-signin"><a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x"><span>{L_LOGIN_LOGOUT}</span></a></li>
+		<!-- IF S_REGISTER_ENABLED and not (S_SHOW_COPPA or S_REGISTRATION) -->
+		<li class="bc-join"><a href="{U_REGISTER}"><span>{L_REGISTER}</span></a></li>
+		<!-- ENDIF -->
+		<!-- EVENT navbar_header_logged_out_content -->
+	<!-- ENDIF -->
+		<li class="bc-snow-item"><button type="button" class="bc-snow-toggle" aria-pressed="true" title="{{ bc.t('SNOW', S_USER_LANG) }}" hidden><i class="icon fa-snowflake-o fa-fw" aria-hidden="true"></i><span class="sr-only">{{ bc.t('SNOW', S_USER_LANG) }}</span></button></li>
+	</ul>
+
+	</div>
+</nav>
+<div class="bc-lights" aria-hidden="true"></div>

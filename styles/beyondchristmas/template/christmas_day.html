@@ -1,0 +1,8 @@
+{# A date without its clock time. bc_date: the date as phpBB wrote it, in the reader's own format #}
+{% set bc_words = [] %}
+{% for bc_word in bc_date|split(' ') %}
+	{% if not (bc_word matches '/\\d[:.]\\d\\d$/' and bc_word|length < 9 and bc_word|split('.')|length < 3) and bc_word|lower not in ['am', 'pm'] %}
+		{% set bc_words = bc_words|merge([bc_word]) %}
+	{% endif %}
+{% endfor %}
+{{- bc_words ? bc_words|join(' ')|trim(',') : bc_date -}}
