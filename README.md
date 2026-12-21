@@ -1,6 +1,6 @@
 # Beyond Christmas
 
-A light Christmas style for phpBB 3.3. Standalone, no extension needed.
+A light Christmas style for phpBB 3.3.xx
 
 ![Front page](preview/1-front-page.jpg)
 
