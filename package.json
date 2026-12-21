@@ -1,0 +1,16 @@
+{
+  "name": "@bobbobsona13/beyond-christmas",
+  "version": "1.1.0-b4",
+  "description": "A light Christmas style for phpBB 3.3.",
+  "keywords": ["phpbb", "phpbb-style", "christmas", "theme"],
+  "license": "GPL-2.0-only",
+  "author": "Beyondchat Team",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BobBobsona13/beyond-christmas.git"
+  },
+  "files": ["styles/", "README.md", "LICENSE"],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
