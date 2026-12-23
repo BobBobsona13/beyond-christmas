@@ -1,0 +1,31 @@
+name: Release
+
+# Push a tag like v1.2.0 to build the install zip and attach it to a GitHub release.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build zip and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          zip_file="beyond-christmas-phpbb-style-$version.zip"
+          (cd styles && zip -qr "../$zip_file" beyondchristmas)
+          # release notes: this version's section of the changelog
+          awk -v h="## $version" '{ sub(/\r$/, "") } $0 == h { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" "$zip_file" --verify-tag --title "Beyond Christmas $version" --notes-file "$RUNNER_TEMP/notes.md"
+          # a release made here does not start the package workflow by itself
+          gh workflow run publish-package.yml --ref main

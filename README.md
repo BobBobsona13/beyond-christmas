@@ -11,4 +11,4 @@ A light Christmas style for phpBB 3.3.xx
 3. ACP → Customise → Styles → Install Styles → Beyond Christmas.
 4. Make it the default style, then purge the cache.
 
-Version 1.1.b4. Made by Beyondchat Team. GPL-2.0, see [LICENSE](LICENSE).
+Version 1.1.b5. Made by Beyondchat Team. GPL-2.0, see [LICENSE](LICENSE). Changes: [CHANGELOG.md](CHANGELOG.md).

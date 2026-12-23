@@ -1,6 +1,22 @@
-Third-party work shipped with the Beyond Christmas style
-=========================================================
+Beyond Christmas 1.1.b5
+By Beyondchat Team. License: GPL-2.0 (license.txt).
 
+A light Christmas style for phpBB 3.3. Needs no other style or extension.
+
+Install
+-------
+1. Upload the "beyondchristmas" folder to your forum's styles/ folder.
+2. ACP > Customise > Install Styles: install Beyond Christmas.
+3. ACP > General > Board settings: set Default style and Guest style to Beyond Christmas.
+
+Changes in 1.1.b5
+-----------------
+- Repackaged for phpBB.com. Unused files removed.
+
+Wording is in template/christmas_lang.html.
+
+Third-party work
+----------------
 1. Illustrations from Openclipart, released to the public domain (CC0 1.0).
    https://creativecommons.org/publicdomain/zero/1.0/
    theme/images/santa-peek.svg

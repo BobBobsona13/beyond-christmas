@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.b5
+
+- The zip now holds the `beyondchristmas` folder itself. Upload it to your forum's `styles/` folder.
+- Unused files removed.
+- The footer credit is translated.
+
 ## 1.1.b4
 
 - Site name no longer cut short in right-to-left languages.
