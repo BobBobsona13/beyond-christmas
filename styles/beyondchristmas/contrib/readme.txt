@@ -1,4 +1,4 @@
-Beyond Christmas 1.1.b5
+Beyond Christmas 1.1.b6
 By Beyondchat Team. License: GPL-2.0 (license.txt).
 
 A light Christmas style for phpBB 3.3. Needs no other style or extension.
@@ -9,9 +9,13 @@ Install
 2. ACP > Customise > Install Styles: install Beyond Christmas.
 3. ACP > General > Board settings: set Default style and Guest style to Beyond Christmas.
 
-Changes in 1.1.b5
+Changes in 1.1.b6
 -----------------
-- Repackaged for phpBB.com. Unused files removed.
+- Sort menus, member search results, poll results and the attachment list open again.
+- Code boxes and pop-up messages are readable.
+- Your name in the header is readable.
+- The gear next to the topic search is no longer cut off.
+- Browsers load the new CSS after an update.
 
 Wording is in template/christmas_lang.html.
 

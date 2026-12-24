@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.b6
+
+- Sort menus, member search results, poll results and the attachment list open again.
+- Code boxes and pop-up messages are readable.
+- Your name in the header is readable.
+- The gear next to the topic search is no longer cut off.
+- Browsers load the new CSS after an update.
+
 ## 1.1.b5
 
 - The zip now holds the `beyondchristmas` folder itself. Upload it to your forum's `styles/` folder.

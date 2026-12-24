@@ -129,8 +129,8 @@ blockquote { background-color: var(--panel-up); border-color: transparent; }
 blockquote blockquote { background-color: var(--panel); }
 blockquote blockquote blockquote { background-color: var(--panel-up); }
 .codebox { background-color: var(--foot); border-color: transparent; }
-.codebox p { border-bottom-color: var(--line); }
-.codebox code { color: #1f4d39; }
+.codebox p { border-bottom-color: rgba(255, 255, 255, .28); }
+.codebox code { color: #f6fbf8; }
 .attachbox, .pm-message .attachbox { background-color: var(--well); border-color: transparent; }
 .attachbox dd { border-top-color: var(--line); }
 .attachbox p, .attachbox p.stats, dl.file dd, dl.thumbnail dd { color: var(--soft); }

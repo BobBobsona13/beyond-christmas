@@ -151,6 +151,7 @@
 	}
 	function colours(scope) {
 		each(scope.querySelectorAll('.content [style*="color"], .signature [style*="color"], .username-coloured, a[style*="color"], span[style*="color"]'), function (el) {
+			if (el.closest('.bc-nav, .bc-sub')) { return; } // these sit on red, not on a light card
 			var c = parse(getComputedStyle(el).color);
 			if (c && contrast(c, PANEL) < 4.5) { el.style.setProperty('color', lighten(c), 'important'); }
 		});

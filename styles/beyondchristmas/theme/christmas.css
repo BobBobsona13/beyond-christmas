@@ -50,7 +50,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .icon::before { padding-right: 0; }
 .icon.icon-md { font-size: 14px; }
 code, pre, .codebox code { font-family: Consolas, "Cascadia Mono", Menlo, monospace; }
-[hidden], .hidden { display: none !important; }
+[hidden] { display: none !important; }
+/* no !important: phpBB's scripts show menus, poll results and attachments with an inline display */
+.hidden.hidden:not(.dropdown) { display: none; }
 img { max-width: 100%; }
 
 .wrap { display: flex; flex-direction: column; max-width: none; min-width: 0; min-height: 100vh; margin: 0; padding: 0; border: 0; border-radius: 0; }
@@ -185,7 +187,7 @@ a.header-avatar::after { content: "\f0d7"; margin-top: -4px; font: normal 14px/1
 a.header-avatar .bc-ava img { width: 100%; height: 100%; max-height: none; margin: 0; }
 .header-avatar .bc-ava { width: 28px; height: 28px; margin-top: -4px; font-size: 14px; }
 .bc-name { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
-.bc-nav .username-coloured { color: inherit !important; }
+.bc-nav .username-coloured.username-coloured, .bc-sub .username-coloured.username-coloured { color: inherit !important; } /* white on the red */
 .bc-join > a { color: var(--on-accent); }
 .header-profile { display: flex; }
 
@@ -386,8 +388,6 @@ input[type="checkbox"], input[type="radio"] { width: 17px; height: 17px; accent-
 .action-bar .search-box fieldset { display: flex; }
 .action-bar .search-box .inputbox { width: 190px; height: 38px; margin: 0; padding: 4px 11px 0; border: 1px solid var(--line-strong); border-inline-end: 0; border-radius: 4px 0 0 4px; }
 .action-bar .search-box .button { width: 38px; padding: 0; border-radius: 0; }
-.action-bar .search-box .button:last-of-type { border-radius: 0 4px 4px 0; }
-.action-bar .button-search + .button-search-end { border-inline-start: 1px solid var(--night); }
 .caret { border: 0; right: auto; padding: 0; }
 .pagination { text-align: start; }
 .pagination > ul { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0; margin-inline-start: 10px; vertical-align: middle; }
@@ -555,7 +555,8 @@ blockquote cite a { color: var(--lamp); }
 blockquote cite > span { float: none; margin-inline-start: 8px; }
 .content > blockquote:first-child, .content > .codebox:first-child { margin-top: 4px; }
 .codebox { margin: 14px 0; padding: 0; border: 0; border-radius: 4px; overflow: hidden; }
-.codebox p { margin: 0; padding: 9px 14px 5px; font-size: 14px !important; font-weight: 600; color: var(--soft); }
+.codebox p { margin: 0; padding: 9px 14px 5px; font-size: 14px !important; font-weight: 600; color: #dcece3; }
+.codebox p a, .codebox p a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .codebox code { max-height: 420px; padding: 11px 14px; font-size: 14px; line-height: 1.5; }
 .content ul, .content ol { margin: 12px 0 12px 26px; }
 .attachbox { float: none; width: fit-content; max-width: 100%; margin: 16px 0 0; padding: 12px 16px; border: 0; border-radius: 4px; }
@@ -588,7 +589,7 @@ fieldset.polls dl.poll_vote, fieldset.polls dl.poll_view_results, fieldset.polls
 .bc-foot h2 { margin: 0 0 8px; color: #fff; font-family: "Titan One", sans-serif; font-size: 19px; font-weight: 400; overflow-wrap: anywhere; }
 .bc-foot ul { margin: 0; padding: 0; list-style: none; }
 .bc-foot li { padding: 2px 0; }
-.page-footer a, .bc-foot li a, .page-footer .copyright a { color: #fff; }
+.bc-foot a, .bc-foot li a, .page-footer .copyright a { color: #fff; }
 .page-footer .bc-foot li a:hover { color: #ffe08f; }
 .bc-foot p { max-width: 52ch; margin-bottom: 8px; }
 .page-footer > .copyright { display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 15px 0 20px; border-top: 1px dashed rgba(255, 255, 255, .4); font-size: 14px; text-align: start; }
@@ -596,7 +597,7 @@ fieldset.polls dl.poll_vote, fieldset.polls dl.poll_view_results, fieldset.polls
 .footer-row .footer-copyright + .footer-copyright { margin-inline-start: auto; }
 .footer-row .footer-info { width: 100%; }
 .wrap > .page-footer { margin-top: auto; }
-.page-footer p, .page-footer .copyright, .page-footer .copyright span, .page-footer .footer-row { color: #dcece3; }
+.bc-foot p, .page-footer .copyright p, .page-footer .copyright, .page-footer .copyright span, .page-footer .footer-row { color: #dcece3; }
 .page-body { margin-bottom: 110px; }
 
 /* ---------- cards ---------- */
@@ -627,8 +628,8 @@ a.button1:hover, input.button1:hover, button.button1:hover, .bc-main-button:hove
 .post-buttons .button { border: 0; background: none; color: var(--soft); }
 .post-buttons .button:hover, .post-buttons .button:focus { background: var(--sky); color: #fff; }
 .action-bar .search-box .button { border: 1px solid var(--line-strong); border-inline-start: 0; border-radius: 0; }
-.action-bar .search-box .button:last-of-type { border-radius: 0 16px 16px 0; }
-.action-bar .search-box .inputbox { border-radius: 16px 0 0 16px; }
+.action-bar .search-box .button-search-end { border-start-end-radius: 16px; border-end-end-radius: 16px; }
+.action-bar .search-box input.inputbox { border-radius: 0; border-start-start-radius: 16px; border-end-start-radius: 16px; }
 .button.bc-ghost { border-color: rgba(255, 247, 234, .85); background: rgba(255, 255, 255, .08); box-shadow: none; color: #fff; }
 .button.bc-ghost:hover, .button.bc-ghost:focus { background: rgba(255, 255, 255, .22); color: #fff; }
 .button.bc-cream { box-shadow: 0 0 0 3px #fbf4e4, 0 6px 10px rgba(80, 10, 10, .28); }
